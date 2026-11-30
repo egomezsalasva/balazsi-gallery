@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+
 export const fetchContentfulData = async (
   query: string,
   variables?: Record<string, unknown>,
@@ -16,5 +18,10 @@ export const fetchContentfulData = async (
   );
 
   const data = await res.json();
+
+  if (res.status === 402 || data?.sys?.id === "SpaceUsageLimitsExceeded") {
+    redirect("/maintenance");
+  }
+
   return data;
 };

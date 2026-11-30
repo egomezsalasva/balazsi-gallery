@@ -4,7 +4,7 @@ import { fileURLToPath } from "url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const APP = join(root, "src/app");
-const SKIP = new Set(["/collect/checkout", "/collect/success"]);
+const SKIP = new Set(["/collect/checkout", "/collect/success", "/maintenance"]);
 
 const listed = JSON.parse(
   readFileSync(join(root, "src/config/staticSitemapRoutes.json"), "utf8"),
